@@ -1,6 +1,6 @@
 // Define the 74LS46 control pins (A, B, C, D)
 #define DATA_PIN   2  // Pin connected to QH (Serial Out)
-#define LATCH_PIN  3  // Pin connected to ST_CP (Latch)
+#define LATCH_PIN  3  // Pin connected to SH/LD'/PL' (Latch)
 #define CLOCK_PIN  4  // Pin connected to SH_CP (Clock)
 
 int A_pin = 8;
@@ -18,6 +18,7 @@ unsigned long shiftInterval = 200;  // Interval for shifting (in milliseconds)
 unsigned long flashInterval = 2;  // Interval for refreshing digits LED (in milliseconds)
 unsigned int digit = 0; // control 7-segment LED
 unsigned int state = 0;
+unsigned int button = 0;
 
 void setup() {
   // Set control pins as outputs
@@ -48,99 +49,243 @@ void loop() {
     // It's time to shift data
     switch(state){
       case 0:
-        digitalWrite(LATCH_PIN, LOW);  // 
+        digitalWrite(LATCH_PIN, LOW);  // PL' enable parallel loading
         state = 1;
         break;
       case 1:
-        digitalWrite(LATCH_PIN, HIGH);  // 
+        digitalWrite(LATCH_PIN, HIGH);  // fix data into registers 
         state = 2;
         break;
       case 2:
-        bitValue = digitalRead(DATA_PIN);  // 
+	digitalWrite(CLOCK_PIN, HIGH); // clocking by a low-to-high transition
+        bitValue = digitalRead(DATA_PIN);  //  button 1
 	value = bitValue;
-	digitalWrite(CLOCK_PIN, HIGH);
         state = 3;
         break;
       case 3:
-	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 1);
-        state = 4;
-        break;
+	digitalWrite(CLOCK_PIN, LOW); //  button 2
+	state = 4;
+	break;
       case 4:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // 3
+	value |= (bitValue << 1);
         state = 5;
         break;
       case 5:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 2);
         state = 6;
         break;
       case 6:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // 4
+	value |= (bitValue << 2);
         state = 7;
         break;
       case 7:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 3);
         state = 8;
         break;
       case 8:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // 5
+	value |= (bitValue << 3);
         state = 9;
         break;
       case 9:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 4);
         state = 10;
         break;
       case 10:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // 6
+	value |= (bitValue << 4);
         state = 11;
         break;
       case 11:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 5);
         state = 12;
         break;
       case 12:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  //  7
+	value |= (bitValue << 5);
         state = 13;
         break;
       case 13:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 6);
         state = 14;
         break;
       case 14:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  //  8
+	value |= (bitValue << 6);
         state = 15;
         break;
       case 15:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 7);
         state = 16;
         break;
       case 16:
 	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 1 button 9
+	value |= (bitValue << 7);
         state = 17;
         break;
       case 17:
 	digitalWrite(CLOCK_PIN, LOW);
-        bitValue = digitalRead(DATA_PIN);  // 
-	value |= (bitValue << 8);
         state = 18;
         break;
       case 18:
 	digitalWrite(CLOCK_PIN, HIGH);
-        state = 0;
+        bitValue = digitalRead(DATA_PIN);  // second byte 2 button 10
+	value |= (bitValue << 8);
+        state = 19;
         break;
+      case 19:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 20;
+        break;
+      case 20:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 3 button 11
+	value |= (bitValue << 8);
+        state = 21;
+        break;
+      case 21:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 22;
+        break;
+      case 22:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 4 button 12
+	value |= (bitValue << 8);
+        state = 23;
+        break;
+      case 23:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 24;
+        break;
+      case 24:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 5 button 13
+	value |= (bitValue << 8);
+        state = 25;
+        break;
+      case 25:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 26;
+        break;
+      case 26:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 6 button 14
+	value |= (bitValue << 8);
+        state = 27;
+        break;
+      case 27:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 28;
+        break;
+      case 28:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 7 button 15
+	value |= (bitValue << 8);
+        state = 29;
+        break;
+      case 29:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 30;
+        break;
+      case 30:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // second byte 8 button 16
+	value |= (bitValue << 8);
+        state = 31;
+        break;
+      case 31:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 32;
+        break;
+      case 32:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 1 button 17 
+	value |= (bitValue << 8);
+        state = 33;
+        break;
+      case 33:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 34;
+        break;
+      case 34:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 2 button 18 
+	value |= (bitValue << 8);
+        state = 35;
+        break;
+      case 35:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 36;
+        break;
+      case 36:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 3 button 19
+	value |= (bitValue << 8);
+        state = 37;
+        break;
+      case 37:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 38;
+        break;
+      case 38:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 4 button 20
+	value |= (bitValue << 8);
+        state = 39;
+        break;
+      case 39:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 40;
+        break;
+      case 40:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 5 button 21
+	value |= (bitValue << 8);
+        state = 41;
+        break;
+      case 41:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 42;
+        break;
+      case 42:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 6 button 22 
+	value |= (bitValue << 8);
+        state = 43;
+        break;
+      case 43:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 44;
+        break;
+      case 44:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 7 button 23
+	value |= (bitValue << 8);
+        state = 45;
+        break;
+      case 45:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 46;
+        break;
+      case 46:
+	digitalWrite(CLOCK_PIN, HIGH);
+        bitValue = digitalRead(DATA_PIN);  // third byte 8 button 24
+	value |= (bitValue << 8);
+        state = 47;
+        break;
+      case 47:
+	digitalWrite(CLOCK_PIN, LOW);
+        state = 0;
+	break;
       default:
 	state = 0;
     }
