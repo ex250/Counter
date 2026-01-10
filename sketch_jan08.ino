@@ -60,6 +60,7 @@ void loop() {
 	digitalWrite(CLOCK_PIN, HIGH); // clocking by a low-to-high transition
         bitValue = digitalRead(DATA_PIN);  //  button 1
 	value = bitValue;
+	if (bitValue) button = 1;
         state = 3;
         break;
       case 3:
@@ -71,6 +72,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // 3
 	value |= (bitValue << 1);
         state = 5;
+	if (bitValue) button = 2;
         break;
       case 5:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -81,6 +83,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // 4
 	value |= (bitValue << 2);
         state = 7;
+	if (bitValue) button = 3;
         break;
       case 7:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -91,6 +94,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // 5
 	value |= (bitValue << 3);
         state = 9;
+	if (bitValue) button = 4;
         break;
       case 9:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -101,6 +105,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // 6
 	value |= (bitValue << 4);
         state = 11;
+	if (bitValue) button = 5;
         break;
       case 11:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -111,6 +116,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  //  7
 	value |= (bitValue << 5);
         state = 13;
+	if (bitValue) button = 6;
         break;
       case 13:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -121,6 +127,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  //  8
 	value |= (bitValue << 6);
         state = 15;
+	if (bitValue) button = 7;
         break;
       case 15:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -131,6 +138,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 1 button 9
 	value |= (bitValue << 7);
         state = 17;
+	if (bitValue) button = 8;
         break;
       case 17:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -141,6 +149,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 2 button 10
 	value |= (bitValue << 8);
         state = 19;
+	if (bitValue) button = 9;
         break;
       case 19:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -151,6 +160,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 3 button 11
 	value |= (bitValue << 8);
         state = 21;
+	if (bitValue) button = 10;
         break;
       case 21:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -161,6 +171,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 4 button 12
 	value |= (bitValue << 8);
         state = 23;
+	if (bitValue) button = 11;
         break;
       case 23:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -171,6 +182,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 5 button 13
 	value |= (bitValue << 8);
         state = 25;
+	if (bitValue) button = 12;
         break;
       case 25:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -181,6 +193,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 6 button 14
 	value |= (bitValue << 8);
         state = 27;
+	if (bitValue) button = 13;
         break;
       case 27:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -191,6 +204,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 7 button 15
 	value |= (bitValue << 8);
         state = 29;
+	if (bitValue) button = 14;
         break;
       case 29:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -201,6 +215,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // second byte 8 button 16
 	value |= (bitValue << 8);
         state = 31;
+	if (bitValue) button = 15;
         break;
       case 31:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -211,6 +226,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 1 button 17 
 	value |= (bitValue << 8);
         state = 33;
+	if (bitValue) button = 16;
         break;
       case 33:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -221,6 +237,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 2 button 18 
 	value |= (bitValue << 8);
         state = 35;
+	if (bitValue) button = 17;
         break;
       case 35:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -231,6 +248,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 3 button 19
 	value |= (bitValue << 8);
         state = 37;
+	if (bitValue) button = 18;
         break;
       case 37:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -241,6 +259,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 4 button 20
 	value |= (bitValue << 8);
         state = 39;
+	if (bitValue) button = 19;
         break;
       case 39:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -251,6 +270,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 5 button 21
 	value |= (bitValue << 8);
         state = 41;
+	if (bitValue) button = 20;
         break;
       case 41:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -261,6 +281,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 6 button 22 
 	value |= (bitValue << 8);
         state = 43;
+	if (bitValue) button = 21;
         break;
       case 43:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -271,6 +292,7 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 7 button 23
 	value |= (bitValue << 8);
         state = 45;
+	if (bitValue) button = 22;
         break;
       case 45:
 	digitalWrite(CLOCK_PIN, LOW);
@@ -281,10 +303,12 @@ void loop() {
         bitValue = digitalRead(DATA_PIN);  // third byte 8 button 24
 	value |= (bitValue << 8);
         state = 47;
+	if (bitValue) button = 23;
         break;
       case 47:
 	digitalWrite(CLOCK_PIN, LOW);
         state = 0;
+	button = 0;
 	break;
       default:
 	state = 0;
@@ -301,11 +325,11 @@ void loop() {
     Serial.println(bitValue);
     switch(digit){
       case 0:
-        displayDigit(2, 2);  // Display '2' on the first 7-segment display    
+        displayDigit(button/10, 2);  // Display '2' on the first 7-segment display    
         digit = 1;
         break;
       case 1:
-        displayDigit(3, 1);  // Display '1' on the second 7-segment display    
+        displayDigit(button%10, 1);  // Display '1' on the second 7-segment display    
         digit = 0;
         break;
     }
